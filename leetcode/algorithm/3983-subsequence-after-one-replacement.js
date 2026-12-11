@@ -8,23 +8,59 @@
  */
 /**
  * 从头匹配 s 和 t，记录匹配到的位置，判断是否可以通过一次替换使 s 成为 t 的子序列。
- * 
- * 子序列不是子字符串，子序列可以通过删除某些字符得到，不要求连续
+ *
+ * 子序列不是子字符串，子序列可以通过删除某些字符得到，不要求连续,那算法就不能判断连续了,那怎么不连续的判断呢
+ * 可以通过双指针的方法，一个指针遍历 s，一个指针遍历 t，遇到相同字符就同时移动，否则只移动 t 的指针，记录不匹配的次数，判断是否可以通过一次替换使 s 成为 t 的子序列。
  * @param {string} s
  * @param {string} t
  * @return {boolean}
  */
 var canMakeSubsequence = function (s, t) {
-    let end = t.length-s.length;
-    for (let i = 0; i <= end; i++) {
-        let wrongSt = 0
-        for (let k = 0; k < s.length; k++) {
-            if (s[k] !== t[i + k]) {
-                wrongSt++;
-                if (wrongSt > 1) break;
-            }
-        }
-        if (wrongSt <= 1) return true;
+  let i = 0,
+    j = 0;
+  let replaced = false;
+  while (i < s.length && j < t.length) {
+    if (s[i] === t[j]) {
+      i++;
+      j++;
+    } else if (!replaced) {
+      replaced = true;
+      i++;
+      j++;
+    } else {
+      j++;
     }
+  }
+  return i === s.length;
+};
+/**
+ * 失败
+ */
+
+
+var canMakeSubsequence = function (s, t) {
+  if (s.length > t.length) {
     return false;
+  }
+
+  let a = -1;
+  let b = -1;
+
+  for (const ch of s) {
+    while (b + 1 < t.length && t[b + 1] !== ch) {
+      b++;
+    }
+    b = Math.min(a + 1, b + 1);
+
+    while (a + 1 < t.length && t[a + 1] !== ch) {
+      a++;
+    }
+    a++;
+
+    if (b >= t.length) {
+      return false;
+    }
+  }
+
+  return true;
 };
