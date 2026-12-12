@@ -12,20 +12,17 @@
  * @return {number}
  */
 var maxProduct = function (nums) {
-  let len = nums.length;
-  let max = 0;
-  let now = [-Infinity, -Infinity];
-  for (let i = 0; i < len; i++) {
-    for (let j = i + 1; j < len; j++) {
-      if (Math.abs(nums[i]) > now[0] || Math.abs(nums[j]) > now[1]) {
-        max = Math.max(max, Math.abs(nums[i] * nums[j]));
-        now[0] = Math.abs(nums[i]);
-        now[1] = Math.abs(nums[j]);
-      }
-    }
-  }
-  return Math.abs(max * 100000);
+  nums.sort((a, b) => a - b);
+  // 应该有三个点位，最大最小。最大第二大，最小第二小，这三个之中应该有结果
+  let result = Math.max(
+    Math.abs(nums[nums.length - 1]) * Math.abs(nums[nums.length - 2]),
+    Math.abs(nums[0]) * Math.abs(nums[1]),
+    Math.abs(nums[0]) * Math.abs(nums[nums.length - 1]),
+  );
+
+  return Math.abs(result * 100000);
 };
 /**
- * 还是超时，看来双层遍历就是不行
+ * 执行用时 :179 ms, 在所有 JavaScript 提交中击败了33.33%的用户
+ * 内存消耗 :85.91 MB, 在所有 JavaScript 提交中击败了00.00%的用户
  */
