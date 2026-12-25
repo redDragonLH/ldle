@@ -31,6 +31,7 @@
  */
  var flipLights = function(n, presses) {
     const seen = new Set();
+    // 遍历所有可能的按钮按下组合，共 2^4 种情况
     for (let i = 0; i < 1 << 4; i++) {
         const pressArr = new Array(4).fill(0);
         for (let j = 0; j < 4; j++) {
